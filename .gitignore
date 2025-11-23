@@ -127,3 +127,13 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Crypto Trading Bot specific
+config.json
+bitcoin_data.csv
+*.csv
+models/
+*.h5
+*.txt
+!requirements.txt
+trading_bot.log

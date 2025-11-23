@@ -1,0 +1,47 @@
+{
+  "kraken": {
+    "api_key": "YOUR_API_KEY_HERE",
+    "api_secret": "YOUR_API_SECRET_HERE",
+    "trading_pair": "XXBTZEUR",
+    "interval": 60
+  },
+  "data": {
+    "csv_file": "bitcoin_data.csv",
+    "historical_days": 30,
+    "train_test_split": 0.8
+  },
+  "models": {
+    "lightgbm": {
+      "boosting_type": "gbdt",
+      "objective": "regression",
+      "metric": "rmse",
+      "num_leaves": 31,
+      "learning_rate": 0.05,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.8,
+      "bagging_freq": 5,
+      "num_boost_round": 1000,
+      "early_stopping_rounds": 50
+    },
+    "neural_network": {
+      "layers": [64, 32],
+      "activation": "relu",
+      "loss": "mse",
+      "optimizer": "adam",
+      "epochs": 50,
+      "batch_size": 32
+    },
+    "save_path": "models/"
+  },
+  "trading": {
+    "enabled": false,
+    "test_mode": true,
+    "risk_percentage": 0.01,
+    "stop_loss_percentage": 0.02,
+    "take_profit_percentage": 0.05
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "trading_bot.log"
+  }
+}
